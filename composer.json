@@ -19,7 +19,7 @@
     }
   ],
   "require": {
-    "php": ">=8.2",
+    "php": ">=8.3",
     "codeception/codeception": "^5.0.13",
     "codeception/lib-innerbrowser": "^4.0.2",
     "nette/di": "^3.1.8",

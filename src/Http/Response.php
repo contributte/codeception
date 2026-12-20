@@ -125,7 +125,7 @@ class Response implements IResponse
 	 * @param string|int|DateTimeInterface $time
 	 * @return static
 	 */
-	public function setCookie(string $name, string $value, mixed $time, ?string $path = null, ?string $domain = null, ?bool $secure = null, ?bool $httpOnly = null, ?string $sameSite = null): static
+	public function setCookie(string $name, string $value, mixed $time, ?string $path = null, ?string $domain = null, ?bool $secure = null, ?bool $httpOnly = null, string|\Nette\Http\SameSite|null $sameSite = null): static
 	{
 		return $this;
 	}
