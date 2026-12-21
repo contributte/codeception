@@ -3,12 +3,12 @@
 namespace Contributte\Codeception\Http;
 
 use Exception;
+use Nette\Http\FetchDest;
+use Nette\Http\FetchSite;
 use Nette\Http\FileUpload;
 use Nette\Http\IRequest;
 use Nette\Http\RequestFactory;
 use Nette\Http\UrlScript;
-use Nette\Http\FetchSite;
-use Nette\Http\FetchDest;
 
 /**
  * HttpRequest class for tests.
@@ -37,7 +37,7 @@ class Request implements IRequest
 	}
 
 	/**
-	 * @return mixed[]
+	 * @return array<string, string>
 	 */
 	public function getCookies(): array
 	{
@@ -63,7 +63,7 @@ class Request implements IRequest
 	}
 
 	/**
-	 * @return string[]
+	 * @return array<string, string>
 	 */
 	public function getHeaders(): array
 	{
@@ -141,11 +141,10 @@ class Request implements IRequest
 			get_class($this->request),
 		));
 	}
-	
+
 	/**
 	 * @param FetchSite|list<FetchSite> $site
 	 * @param FetchDest|list<FetchDest>|null $dest
-	 * @param bool|null user
 	 */
 	public function isFrom(array|FetchSite $site, array|FetchDest|null $dest = null, ?bool $user = null): bool
 	{

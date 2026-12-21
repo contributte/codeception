@@ -1,10 +1,12 @@
 extensions:
+    inject: Nette\DI\Extensions\InjectExtension
     codeception: Contributte\Codeception\DI\HttpExtension
     nette.application: Nette\Bridges\ApplicationDI\ApplicationExtension(%debugMode%, [], %tempDir%)
     nette.http: Nette\Bridges\HttpDI\HttpExtension
     nette.latte: Nette\Bridges\ApplicationDI\LatteExtension(%tempDir%, %debugMode%)
 
 services:
+    - Tests\Functional\Fixtures\ArticlePresenter
     routerFactory: Tests\Functional\Fixtures\RouterFactory
     router: @routerFactory::create()
 
