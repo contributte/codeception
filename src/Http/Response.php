@@ -5,6 +5,7 @@ namespace Contributte\Codeception\Http;
 use DateTimeInterface;
 use Nette\Http\Helpers;
 use Nette\Http\IResponse;
+use Nette\Http\SameSite;
 use Nette\Utils\DateTime;
 
 /**
@@ -24,7 +25,7 @@ class Response implements IResponse
 
 	private int $code = self::S200_OK;
 
-	/** @var string[] */
+	/** @var array<string, string> */
 	private array $headers = [];
 
 	public function reset(): void
@@ -114,7 +115,7 @@ class Response implements IResponse
 	}
 
 	/**
-	 * @return string[]
+	 * @return array<string, string>
 	 */
 	public function getHeaders(): array
 	{
@@ -125,7 +126,7 @@ class Response implements IResponse
 	 * @param string|int|DateTimeInterface $time
 	 * @return static
 	 */
-	public function setCookie(string $name, string $value, mixed $time, ?string $path = null, ?string $domain = null, ?bool $secure = null, ?bool $httpOnly = null, string|\Nette\Http\SameSite|null $sameSite = null): static
+	public function setCookie(string $name, string $value, mixed $time, ?string $path = null, ?string $domain = null, ?bool $secure = null, ?bool $httpOnly = null, string|SameSite|null $sameSite = null): static
 	{
 		return $this;
 	}

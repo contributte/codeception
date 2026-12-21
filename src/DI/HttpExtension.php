@@ -5,6 +5,7 @@ namespace Contributte\Codeception\DI;
 use Contributte\Codeception\Http\Request;
 use Contributte\Codeception\Http\Response;
 use Nette\DI\CompilerExtension;
+use Nette\DI\Definitions\ServiceDefinition;
 use Nette\Http\IRequest;
 use Nette\Http\IResponse;
 
@@ -17,14 +18,18 @@ class HttpExtension extends CompilerExtension
 
 		$request = $builder->getByType(IRequest::class) ?? 'httpRequest';
 		if ($builder->hasDefinition($request)) {
-			$builder->getDefinition($request)
+			$definition = $builder->getDefinition($request);
+			assert($definition instanceof ServiceDefinition);
+			$definition
 				->setType(IRequest::class)
 				->setFactory(Request::class);
 		}
 
 		$response = $builder->getByType(IResponse::class) ?? 'httpResponse';
 		if ($builder->hasDefinition($response)) {
-			$builder->getDefinition($response)
+			$definition = $builder->getDefinition($response);
+			assert($definition instanceof ServiceDefinition);
+			$definition
 				->setType(IResponse::class)
 				->setFactory(Response::class);
 		}
